@@ -43,14 +43,14 @@ async function updateNote(req, res) {
         const note = await noteModel.findOneAndUpdate(
             {
                 _id: id,
-                owner: req.user._id
+                owner: req.user.id
             },
             {
                 title,
                 description
             },
             {
-                new: true,
+                 returnDocument: 'after',   
                 runValidators: true
             }
         );

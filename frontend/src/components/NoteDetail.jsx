@@ -1,4 +1,4 @@
-import { ArrowLeft, Trash } from 'lucide-react';
+import { ArrowLeft, SquarePen, Trash } from 'lucide-react';
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { deleteNote, getNoteById } from '../services/noteService'
@@ -69,10 +69,23 @@ const NoteDetail = ({ onDelete }) => {
         <div className='note-detail min-h-180 w-8/10 bg-white rounded-4xl p-10 flex flex-col gap-7'>
             <div className='flex items-center justify-between' >
                 <ArrowLeft onClick={() => {
-                  navigate(-1);
+                  navigate('/dashboard');
                 }
                 } className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' size={52} strokeWidth={1.5} />
-                <Trash  className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' color='red' size={52} strokeWidth={1.5} />
+                <div className='flex gap-3'>
+                    <SquarePen
+                    className=' bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer'
+                    size={52}
+                    strokeWidth={1.5}
+                    onClick={
+                         () => {
+                            navigate(`/update-note/${note._id}`)
+                        }
+                    }
+                />
+
+                    <Trash  className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' color='red' size={52} strokeWidth={1.5} />
+                </div>
             </div>
             <div className='text-6xl font-semibold'>
                 {note.title}

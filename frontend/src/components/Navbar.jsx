@@ -11,7 +11,7 @@ const Navbar = () => {
 
 	return (
 		<div className="navbar h-25 mx-auto  w-11/12 max-w-6xl bg-white flex items-center justify-between  p-10  rounded-4xl " >
-			<div className='text-2xl'>NotesApp</div>
+			<div className='font-bold text-3xl'>NotesApp</div>
 
 			{curPage === '/register' ?
 				(

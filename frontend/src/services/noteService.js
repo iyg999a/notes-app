@@ -11,7 +11,7 @@ export const createNote = async (noteData) => {
 };
 
 export const updateNote = async (id, noteData) => {
-    const response = await api.put(`/note/${id}`, noteData);
+    const response = await api.put(`/note/updateNote/${id}`, noteData); 
     return response.data;
 };
 

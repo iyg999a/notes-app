@@ -36,32 +36,35 @@ const CreateNote = () => {
     return (
         <form 
             onSubmit={handleSubmit}
-            className='flex flex-col items-center gap-10 min-w-150 p-10 bg-white rounded-4xl text-3xl'
+            className='flex flex-col gap-5 items-center w-400 min-h-150 p-10 bg-white rounded-4xl text-3xl'
         >
+            <div className='bg-gray-200 rounded-2xl w-full'>
+
             <input
                 type="text"
                 placeholder="Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
-                className='h-20 w-full bg-gray-200 p-5 rounded-2xl'
-            />
-
+                className='h-25 w-full bg-gray-200 p-5 font-bold text-3xl rounded-2xl'
+                />
+            <div className='bg-gray-400 h-0.5'></div>
             <textarea
                 placeholder="Description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 required
                 className='h-20 w-full bg-gray-200 p-5 rounded-2xl'
-            />
+                />
 
             {error && <p className="text-red-500">{error}</p>}
 
+                </div>
             <button 
                 type="submit" disabled={loading}
-                className='bg-black text-white w-fit px-5 py-3 rounded-2xl cursor-pointer active:scale-95'
+                className='bg-black mt-auto text-white w-fit px-5 py-3 rounded-2xl cursor-pointer active:scale-95'
             >
-                {loading ? 'Creating...' : 'Create Note'}
+                {loading ? 'Creating...' : 'Save Note'}
             </button>
         </form>
     );

@@ -19,6 +19,8 @@ const NoteDetail = ({ onDelete }) => {
         } catch (error) {
             console.log(error);
         }
+
+        navigate('/dashboard');
     }
 
     useEffect(() => {
@@ -45,7 +47,7 @@ const NoteDetail = ({ onDelete }) => {
             <div className='note-detail min-h-180 w-8/10 bg-white rounded-4xl p-10 flex flex-col gap-7'>
                 <div className='flex items-center justify-between' >
                     <ArrowLeft className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' size={52} strokeWidth={1.5} />
-                    <Trash onClick={deleteHandler} className='opacity-80 back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-not-allowed' color='red' size={52} strokeWidth={1.5} />
+                    <Trash className='opacity-80 back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-not-allowed' color='red' size={52} strokeWidth={1.5} />
                 </div>
                 <div className="desc text-2xl flex items-center m-auto self-center h-fit w-fit p-4 bg-gray-200 rounded-2xl">loading..</div>
             </div>
@@ -70,7 +72,7 @@ const NoteDetail = ({ onDelete }) => {
                   navigate(-1);
                 }
                 } className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' size={52} strokeWidth={1.5} />
-                <Trash onClick={deleteHandler} className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' color='red' size={52} strokeWidth={1.5} />
+                <Trash  className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' color='red' size={52} strokeWidth={1.5} />
             </div>
             <div className='text-6xl font-semibold'>
                 {note.title}

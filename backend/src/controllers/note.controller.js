@@ -101,7 +101,10 @@ async function deleteNote(req, res) {
 
 const getNoteById = async (req, res) => {
     try {
-        const note = await noteModel.findById(req.params.id);
+        const note = await noteModel.findOne({
+            _id : req.params.id,
+            owner : req.user.id
+        });
 
         if (!note) {
             return res.status(404).json({

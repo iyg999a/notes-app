@@ -7,6 +7,7 @@ import { Route, Routes } from 'react-router-dom'
 import Dashboard from './components/pages/dashboard'
 import CreateNote from './components/pages/CreateNote'
 import NoteDetail from './components/NoteDetail'
+import EditNote from './components/pages/EditNote'
 
 
 
@@ -20,6 +21,7 @@ const App = () => {
         <Route path="/dashboard" element={<Dashboard />}></Route>
         <Route path="/create-note" element={<CreateNote />}></Route>
         <Route path="/notes/:id" element={<NoteDetail />}></Route>
+        <Route path="/update-note/:id" element={<EditNote />}></Route>
       </Routes>
     </div>  
   )

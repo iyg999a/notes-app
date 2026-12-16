@@ -27,7 +27,6 @@ const Dashboard = () => {
         <>
             <div>
                 <h1 className="text-3xl font-bold">
-                    Welcome, User
                 </h1>
             </div>
             <div className="flex flex-wrap gap-15 justify-start">

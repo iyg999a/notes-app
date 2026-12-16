@@ -34,6 +34,11 @@ const Note = ({ note, onDelete }) => {
                     className='bg-gray-300 p-2 rounded-2xl cursor-pointer'
                     size={60}
                     strokeWidth={1.5}
+                    onClick={
+                         () => {
+                            navigate(`/update-note/${note._id}`)
+                        }
+                    }
                 />
 
             </div>

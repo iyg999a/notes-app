@@ -1,10 +1,10 @@
-import React from 'react'
+
 import { Link, useLocation } from 'react-router-dom'
 
-
+// eywgytgewty
 
 const Navbar = () => {
-	const location = useLocation();
+	const location = useLocation()
 
 	const curPage = location.pathname;
 

@@ -1,14 +1,31 @@
 
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/context';
 
-// eywgytgewty
+
 
 const Navbar = () => {
 	const location = useLocation()
-
+	const navigate = useNavigate();
 	const curPage = location.pathname;
 
-
+	const {userData, loading, logout} = useAuth();
+    
+	const logoutHandler = async () => {
+		try {
+			await logout();
+			navigate("/");
+		} catch (error) {
+			console.log(error);
+			
+		}
+	}
+	
+	if (loading) {
+		return <p>Loading profile...</p>;
+    }
+	const user = userData?.user;
+	const dpName = user?.username[0];
 	return (
 		<div className="navbar h-25 mx-auto  w-11/12 max-w-6xl bg-white flex items-center justify-between  p-10  rounded-4xl " >
 			<div className='font-bold text-3xl'>NotesApp</div>
@@ -27,14 +44,20 @@ const Navbar = () => {
 					>
 						Sign Up
 					</Link>
-				):
-				(
-					<Link to = "/register" 
-						className='h-15 w-40 text-2xl bg-blue-500 p-4 rounded-4xl flex items-center justify-center'
-					>
-						Logout
-					</Link>
-				)
+				): user ?
+				(	
+					<div className='flex items-center justify-center gap-4 '>
+						<div  onClick={() => navigate('/profile')} className="profile h-15 w-15 rounded-full bg-blue-500 hover:bg-blue-600 cursor-pointer flex items-center justify-center text-white font-semibold text-3xl p-1">
+							{dpName.toUpperCase()}
+						</div>
+						<button onClick={logoutHandler} 
+							className='h-15 w-40 text-2xl bg-blue-500 text-white p-4 rounded-4xl flex items-center justify-center'
+							>
+							Logout
+						</button>
+					</div>
+					
+				) : null
        		}
 
 			{/* <div><button className='h-15 w-40 text-2xl bg-blue-500 p-4 rounded-4xl flex items-center justify-center'>signUp</button></div> */}

@@ -59,6 +59,25 @@ async function loginUser(req, res) {
 
 }
 
+async function getUserDetails(req, res) {
+    try {
+        const user = await userModel.findById(req.user.id).select('-password');
+
+        if(!user){
+            return res.status(404).json({
+                message : "User not found!!"
+            })
+        }
+        res.status(200).json({
+            user
+        })
+    } catch (e) {
+        res.status(500).json({
+            message : e.message
+        })
+    }
+}
+
 async function logoutUser(req, res) {
     res.clearCookie("token");
 
@@ -68,7 +87,9 @@ async function logoutUser(req, res) {
 }
 
 
-module.exports = {registerUser,
+module.exports = {
+    registerUser,
     loginUser,
-    logoutUser
+    logoutUser,
+    getUserDetails
 };

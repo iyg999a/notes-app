@@ -62,7 +62,7 @@ const EditNote = ({note}) => {
             onSubmit={handleSubmit}
             className='flex flex-col gap-5 items-center w-400 min-h-150 p-10 bg-white rounded-4xl text-3xl'
         >
-            <div className='bg-gray-200 rounded-2xl w-full'>
+            <div className='bg-gray-200 rounded-2xl w-full h-full'>
 
                 <input
                     type="text"
@@ -72,7 +72,7 @@ const EditNote = ({note}) => {
                     required
                     className='h-25 w-full bg-gray-200 p-5 font-bold text-3xl rounded-2xl'
                 />
-                <div className='bg-gray-400 h-0.5'></div>
+                <div className='bg-gray-400 h-full'></div>
                 <textarea
                     placeholder="Description"
                     value={description}

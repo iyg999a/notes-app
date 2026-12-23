@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { registerUser } from '../../services/authService';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/context';
+import google from '../../assets/google.svg'
+import { googleLogin } from '../../services/authService';
 
 
 
 const Register = () => {
     const token = localStorage.getItem('token');
 
-    const {userData, loading} = useAuth();
+    const { userData, loading } = useAuth();
 
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
@@ -96,7 +98,14 @@ const Register = () => {
                 }
 
                 <button disabled={load} type='submit' className='flex w-full items-center justify-center active:scale-95 cursor-pointer h-15 bg-black px-5 py-7 text-white rounded-2xl '>{load ? 'Signing in' : 'Sign In'}</button>
-
+                <button
+                    type="submit"
+                    onClick={googleLogin}
+                    className="flex gap-5 w-full items-center justify-center active:scale-95 cursor-pointer h-15 px-5 py-7 border-2 border-black-200 rounded-2xl disabled:opacity-50"
+                >
+                    <img className='h-6' src={google} alt="yuwe" />
+                    Continue With Google
+                </button>
                 <div className='flex'><p className=' w-full text-gray-500'>Already have an account?</p><button type="button" className='font-semibold'>signIn</button></div>
             </form>
         </div>

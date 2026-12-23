@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginUser } from '../../services/authService';
 import { useAuth } from '../../context/context';
+import google from '../../assets/google.svg'
+import { googleLogin } from '../../services/authService';
 
 
 const Login = () => {
@@ -92,6 +94,14 @@ const Login = () => {
                     className="flex w-full items-center justify-center active:scale-95 cursor-pointer h-15 bg-black px-5 py-7 text-white rounded-2xl disabled:opacity-50"
                 >
                     {load ? 'Signing in...' : 'Sign In'}
+                </button>
+                <button
+                    type="submit"
+                    onClick={googleLogin}
+                    className="flex gap-5 w-full items-center justify-center active:scale-95 cursor-pointer h-15 px-5 py-7 border-2 border-black-200 rounded-2xl disabled:opacity-50"
+                >
+                    <img className='h-6' src={google} alt="yuwe" />
+                    Continue With Google
                 </button>
 
                 <div className="flex items-center gap-2 text-gray-500">

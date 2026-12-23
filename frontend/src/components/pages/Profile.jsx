@@ -40,7 +40,10 @@ const Profile = () => {
 
             
         </div>
-            <button className='h-13 bg-black rounded-2xl text-2xl text-white p-2 w-40 self-center mt-auto hover:bg-gray-800 cursor-pointer active:scale-95'>Edit Profile</button>
+            <button onClick={() => {
+              navigate('/EditProfile')
+            }
+            } className='h-13 bg-black rounded-2xl text-2xl text-white p-2 w-40 self-center mt-auto hover:bg-gray-800 cursor-pointer active:scale-95'>Edit Profile</button>
       
     </div>
   )

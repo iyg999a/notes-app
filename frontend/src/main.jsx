@@ -8,9 +8,9 @@ import { AuthProvider } from './context/context.jsx';
 
 
 createRoot(document.getElementById('root')).render(
-  <AuthProvider>
   <BrowserRouter>
+    <AuthProvider>
       <App />
-    </BrowserRouter>
-  </AuthProvider>
+    </AuthProvider>
+  </BrowserRouter>
 )

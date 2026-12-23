@@ -51,7 +51,7 @@ const Navbar = () => {
 							{dpName.toUpperCase()}
 						</div>
 						<button onClick={logoutHandler} 
-							className='h-15 w-40 text-2xl bg-blue-500 text-white p-4 rounded-4xl flex items-center justify-center'
+							className='h-15 w-40 text-2xl bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-4xl flex items-center justify-center'
 							>
 							Logout
 						</button>

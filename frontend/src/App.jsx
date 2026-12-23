@@ -9,7 +9,7 @@ import CreateNote from './components/pages/CreateNote'
 import NoteDetail from './components/NoteDetail'
 import EditNote from './components/pages/EditNote'
 import Profile from './components/pages/Profile'
-
+import EditProfile from './components/pages/EditProfile'
 
 
 const App = () => {
@@ -24,6 +24,7 @@ const App = () => {
         <Route path="/notes/:id" element={<NoteDetail />}></Route>
         <Route path="/update-note/:id" element={<EditNote />}></Route>
         <Route path="/profile" element={<Profile />}></Route>
+        <Route path="/EditProfile" element={<EditProfile />}></Route>
         
       </Routes>
     </div>  

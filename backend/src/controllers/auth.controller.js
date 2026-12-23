@@ -85,11 +85,44 @@ async function logoutUser(req, res) {
         message: "logged out successfully"
     });
 }
+async function editProfile(req, res) {
+    const  id  = req.user.id;
+    const { username, email } = req.body;
+
+    try {
+        const updatedUser = await userModel.findOneAndUpdate(
+            { _id: id },
+            { $set: { username, email } },
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+        );
+
+        if (!updatedUser) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            message: "Profile updated successfully",
+            user: updatedUser
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error updating profile",
+            error: error.message
+        });
+    }
+}
 
 
 module.exports = {
     registerUser,
     loginUser,
     logoutUser,
-    getUserDetails
+    getUserDetails,
+    editProfile
 };

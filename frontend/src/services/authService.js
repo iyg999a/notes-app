@@ -23,3 +23,9 @@ export const getProfile = async () => {
 
     return response.data;
 }
+
+export const editProfile = async (userData) => {
+    const response = await api.patch(`/auth/EditUserDetails`, userData);
+
+    return response.data;
+}

@@ -1,18 +1,19 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { getProfile, logoutUser } from "../services/authService";
-
+import { useLocation } from "react-router-dom";
 
 const AuthContext = createContext();
 
 export const  AuthProvider = ({ children }) => {
-  const [userData, setUserData] = useState(null);
-    const [loading, setLoading] = useState(true);
+     const location = useLocation();
+     const [userData, setUserData] = useState(null);
+     const [loading, setLoading] = useState(true);
+
+    
 
     const fetchUser = async () => {
         try {
             const data = await getProfile();
-            console.log("API response:", data);
-
             setUserData(data);
         } catch (error) {
             if (error.response?.status === 401) {
@@ -26,6 +27,10 @@ export const  AuthProvider = ({ children }) => {
             setLoading(false);
         }
     }
+    useEffect(() => {
+        
+        fetchUser();
+    }, []);
 
     const logout = async () => {
       await logoutUser();
@@ -33,10 +38,7 @@ export const  AuthProvider = ({ children }) => {
     }
     
 
-    useEffect(() => {
-      fetchUser();
-    
-    }, [])
+
 
     return (
         <AuthContext.Provider value = {{ userData, setUserData , loading, fetchUser, logout}}>

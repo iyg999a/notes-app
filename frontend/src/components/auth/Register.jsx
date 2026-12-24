@@ -106,7 +106,22 @@ const Register = () => {
                     <img className='h-6' src={google} alt="yuwe" />
                     Continue With Google
                 </button>
-                <div className='flex'><p className=' w-full text-gray-500'>Already have an account?</p><button type="button" className='font-semibold'>signIn</button></div>
+                <div className='flex gap-2'>
+                    <p className=' w-full text-gray-500'>
+                        Already have an account?  
+                    </p>
+                    <button type="button" 
+
+                        className='font-semibold cursor-pointer'
+                        
+                        onClick={ () => {
+                            navigate('/')
+                        }}>
+                            
+                        signIn
+                    
+                    </button>
+                </div>
             </form>
         </div>
     )

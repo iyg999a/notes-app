@@ -3,7 +3,9 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
-        trim: true
+        trim: true,
+        set: (val) => (typeof val === "string" ? val.replace(/\s+/g, "") : val),
+        lowercase : true
     },
 
     email: {

@@ -15,7 +15,6 @@ const NoteDetail = ({ onDelete }) => {
     const deleteHandler = async () => {
         try {
             await deleteNote(note._id);
-            onDelete(note._id);
         } catch (error) {
             console.log(error);
         }
@@ -84,13 +83,22 @@ const NoteDetail = ({ onDelete }) => {
                     }
                 />
 
-                    <Trash  className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer' color='red' size={52} strokeWidth={1.5} />
+                    <Trash  
+                        className='back bg-gray-200 w-fit p-3 rounded-full active:scale-95 active:bg-gray-300 cursor-pointer'
+                        color='red' size={52} 
+                        strokeWidth={1.5} 
+                        onClick={
+                         (e) => {
+                            deleteHandler()
+                        }
+                    }
+                    />
                 </div>
             </div>
             <div className='text-6xl font-semibold'>
                 {note.title}
             </div>
-            <div className="desc text-2xl">{note.description}</div>
+            <div className="desc text-2xl whitespace-pre-wrap wrap-break-word">{note.description}</div>
         </div>
     )
 }

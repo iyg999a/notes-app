@@ -28,9 +28,13 @@ export const  AuthProvider = ({ children }) => {
         }
     }
     useEffect(() => {
-        
+        if (location.pathname === "/" || location.pathname === "/register") {
+            setLoading(false);
+            return;
+        }
+
         fetchUser();
-    }, []);
+    }, [location.pathname]);
 
     const logout = async () => {
       await logoutUser();

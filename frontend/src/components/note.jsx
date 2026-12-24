@@ -47,7 +47,7 @@ const Note = ({ note, onDelete }) => {
                 <h2>{note.title}</h2>
             </div>
 
-            <div className="text-2xl desc text-gray-400 max-h-30 overflow-hidden">
+            <div className="text-2xl desc text-gray-400 max-h-30 overflow-hidden whitespace-pre-wrap wrap-break-word">
                 {note.description}
             </div>
 

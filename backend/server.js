@@ -1,13 +1,20 @@
 require('dotenv').config();
-const express = require('express');
 const app = require('./src/app');
 const connectDB = require('./src/db/db');
 
+const PORT = process.env.PORT || 3000;
 
+async function startServer() {
+    try {
+        await connectDB();
+        app.listen(PORT, () => {
+            console.log(`server is live on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
+        process.exit(1);
+    }
+}
 
-connectDB();
-
-app.listen(3000, ()=>{
-    console.log('server is live');
-})
+startServer();
 

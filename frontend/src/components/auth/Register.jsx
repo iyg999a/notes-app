@@ -10,7 +10,7 @@ import { googleLogin } from '../../services/authService';
 const Register = () => {
     const token = localStorage.getItem('token');
 
-    const { userData, loading } = useAuth();
+    const { userData, loading, fetchUser } = useAuth();
 
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
@@ -42,11 +42,12 @@ const Register = () => {
             });
             console.log('Register attempted with:', result.message);
 
-            navigate('/dashboard');
+            await fetchUser();
+            navigate('/dashboard', { replace: true });
 
         } catch (error) {
             setError(
-                err.response?.data?.message || 'Login failed. Please try again.'
+                error.response?.data?.message || 'Registration failed. Please try again.'
             );
         }
         finally {
@@ -99,7 +100,7 @@ const Register = () => {
 
                 <button disabled={load} type='submit' className='flex w-full items-center justify-center active:scale-95 cursor-pointer h-15 bg-black px-5 py-7 text-white rounded-2xl '>{load ? 'Signing in' : 'Sign In'}</button>
                 <button
-                    type="submit"
+                    type="button"
                     onClick={googleLogin}
                     className="flex gap-5 w-full items-center justify-center active:scale-95 cursor-pointer h-15 px-5 py-7 border-2 border-black-200 rounded-2xl disabled:opacity-50"
                 >

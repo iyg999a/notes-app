@@ -31,5 +31,6 @@ export const editProfile = async (userData) => {
 }
 
 export const googleLogin = () => {
-    window.location.href = 'http://localhost:3000/api/auth/google';
+    const apiBase = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+    window.location.href = `${apiBase}/auth/google`;
 };

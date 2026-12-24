@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { loginUser } from '../../services/authService';
 import { useAuth } from '../../context/context';
 import google from '../../assets/google.svg'
@@ -11,7 +11,8 @@ const Login = () => {
 
     const token = localStorage.getItem('token');
 
-    const {userData, loading } = useAuth();
+    const {userData, loading, fetchUser } = useAuth();
+    const [searchParams] = useSearchParams();
     
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -19,6 +20,12 @@ const Login = () => {
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
+    useEffect(() => {
+        if (searchParams.get('error') === 'google') {
+            setError('Google sign-in failed. If you already registered with email, please sign in with your password.');
+        }
+    }, [searchParams]);
+
    useEffect(() => {
         if (!loading && userData) {
             navigate('/dashboard', { replace: true });
@@ -40,7 +47,8 @@ const Login = () => {
 
             console.log(result.message);
 
-            navigate('/dashboard');
+            await fetchUser();
+            navigate('/dashboard', { replace: true });
 
         } catch (err) {
             setError(
@@ -96,7 +104,7 @@ const Login = () => {
                     {load ? 'Signing in...' : 'Sign In'}
                 </button>
                 <button
-                    type="submit"
+                    type="button"
                     onClick={googleLogin}
                     className="flex gap-5 w-full items-center justify-center active:scale-95 cursor-pointer h-15 px-5 py-7 border-2 border-black-200 rounded-2xl disabled:opacity-50"
                 >
